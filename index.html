@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reckoner — Accounting & Inventory Software | nintellsoft</title>
+<meta name="description" content="Reckoner by nintellsoft — your all-in-one accounting and inventory powerhouse. Automated bookkeeping, real-time reporting, tax compliance and cloud access. Built for UAE businesses.">
+<meta property="og:title" content="Reckoner — Built for Precision & Control">
+<meta property="og:description" content="Automated bookkeeping, real-time financial insights, tax compliance and full inventory management — in one platform.">
+<meta property="og:url" content="https://reckoner.nintellsoft.com">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://reckoner.nintellsoft.com">
+
+<!-- Fonts: Bebas Neue (brutal display) + Instrument Serif (editorial) + IBM Plex Sans (data/body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+
+<style>
+/* ════════════════════════════════════════════════════
+   DESIGN SYSTEM — Reckoner
+   Aesthetic: Precision finance editorial.
+   Swiss banking precision meets Bloomberg terminal.
+   Sharp, data-dense, authoritative — zero fluff.
+
+   Palette:  midnight navy, off-white, electric green,
+             steel blue, amber alert, deep slate.
+   Type:     Bebas Neue (impact display) +
+             Instrument Serif (editorial italic accent) +
+             IBM Plex Sans (clean data body) +
+             IBM Plex Mono (numbers/code)
+   ════════════════════════════════════════════════════ */
+:root {
+  --midnight:  #080d14;
+  --navy:      #0d1825;
+  --slate:     #162030;
+  --slate2:    #1e2d40;
+  --steel:     #2a3f57;
+  --grid-line: rgba(255,255,255,0.055);
+
+  --green:     #00e676;
+  --green-d:   #00b55a;
+  --green-dim: rgba(0,230,118,0.12);
+  --amber:     #ffab00;
+  --amber-dim: rgba(255,171,0,0.12);
+  --blue-acc:  #4fc3f7;
+  --red-acc:   #ff5252;
+
+  --ink:       #e8f0f8;
+  --ink2:      #8fa8c0;
+  --ink3:      #4a6680;
+  --ink4:      #2a3f57;
+
+  --mono:   'IBM Plex Mono', 'Fira Code', monospace;
+  --sans:   'IBM Plex Sans', system-ui, sans-serif;
+  --display:'Bebas Neue', 'Impact', sans-serif;
+  --serif:  'Instrument Serif', 'Georgia', serif;
+
+  --r: 4px;
+  --sh: 0 8px 40px rgba(0,0,0,0.5);
+  --sh-green: 0 4px 30px rgba(0,230,118,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--midnight);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--green-d); border-radius: 2px; }
+
+/* grid paper background */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 120% 80% at 50% 20%, black 20%, transparent 80%);
+}
+
+/* ════════ NAV ════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 64px;
+  background: rgba(8,13,20,0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--grid-line);
+  transition: border-color .3s;
+}
+nav.scrolled { border-bottom-color: rgba(0,230,118,0.15); }
+
+.nav-brand { text-decoration: none; display: flex; align-items: baseline; gap: 0.5rem; }
+.nav-brand-name {
+  font-family: var(--display);
+  font-size: 1.6rem; letter-spacing: 0.05em;
+  color: var(--ink); line-height: 1;
+}
+.nav-brand-name span { color: var(--green); }
+.nav-brand-tag {
+  font-family: var(--mono); font-size: 0.6rem; font-weight: 400;
+  color: var(--ink3); letter-spacing: 0.2em; text-transform: uppercase;
+  border: 1px solid var(--ink4); padding: 0.12rem 0.4rem; border-radius: 2px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+  color: var(--ink2); text-decoration: none;
+  padding: 0.4rem 0.75rem; border-radius: var(--r);
+  transition: color .15s, background .15s;
+}
+.nav-links a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+.nav-cta {
+  background: var(--green) !important; color: var(--midnight) !important;
+  padding: 0.45rem 1.3rem !important; border-radius: var(--r) !important;
+  font-weight: 600 !important; font-size: 0.8rem !important;
+  letter-spacing: 0.03em;
+  box-shadow: var(--sh-green);
+  transition: background .2s !important, box-shadow .2s !important;
+}
+.nav-cta:hover { background: #33ffaa !important; box-shadow: 0 4px 40px rgba(0,230,118,0.4) !important; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+.hamburger span { display: block; width: 20px; height: 1.5px; background: var(--ink2); transition: .3s; }
+
+/* ════════ HERO ═══════════════════════════════════════ */
+.hero {
+  position: relative; min-height: 100vh;
+  display: grid; grid-template-columns: 55% 45%;
+  align-items: center; padding-top: 64px; overflow: hidden;
+}
+.hero-left {
+  position: relative; z-index: 2;
+  padding: 5rem 0 5rem 8%;
+}
+.hero-ticker {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 2rem; flex-wrap: wrap;
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--ink3);
+  border: 1px solid var(--grid-line); padding: 0.25rem 0.6rem; border-radius: 2px;
+  background: rgba(255,255,255,0.02);
+}
+.ticker-item .tick-val { color: var(--green); font-weight: 500; }
+.ticker-item .tick-up  { color: var(--green); }
+.ticker-item .tick-dn  { color: var(--red-acc); }
+.ticker-sep { width: 1px; height: 18px; background: var(--grid-line); }
+
+h1.hero-title {
+  font-family: var(--display);
+  font-size: clamp(4rem, 9vw, 8.5rem);
+  line-height: 0.92; letter-spacing: 0.02em;
+  color: var(--ink); margin-bottom: 1.4rem;
+}
+h1.hero-title .hl {
+  color: var(--green);
+  display: block;
+  text-shadow: 0 0 40px rgba(0,230,118,0.35);
+}
+h1.hero-title .it {
+  font-family: var(--serif);
+  font-style: italic; color: var(--ink2);
+  font-size: 0.6em; display: block; letter-spacing: 0;
+  line-height: 1.3;
+}
+.hero-sub {
+  font-size: 1rem; font-weight: 300; color: var(--ink2);
+  max-width: 420px; margin-bottom: 2.5rem; line-height: 1.8;
+  border-left: 2px solid var(--green);
+  padding-left: 1.2rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--green); color: var(--midnight);
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 600;
+  padding: 0.82rem 2rem; border-radius: var(--r);
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: var(--sh-green);
+}
+.btn-primary:hover { background: #33ffaa; transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,230,118,0.4); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--ink2);
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 500;
+  padding: 0.82rem 2rem; border-radius: var(--r);
+  border: 1px solid var(--steel); text-decoration: none; cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.btn-ghost:hover { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+/* KPI strip */
+.hero-kpis { display: flex; gap: 0; }
+.kpi {
+  padding: 1.1rem 1.5rem; border: 1px solid var(--grid-line);
+  background: rgba(255,255,255,0.02);
+  display: flex; flex-direction: column; gap: 0.2rem;
+}
+.kpi:first-child { border-radius: var(--r) 0 0 var(--r); }
+.kpi:last-child  { border-radius: 0 var(--r) var(--r) 0; }
+.kpi + .kpi { border-left: none; }
+.kpi-val {
+  font-family: var(--mono); font-size: 1.4rem; font-weight: 500;
+  color: var(--ink); line-height: 1;
+}
+.kpi-val.green { color: var(--green); }
+.kpi-val.amber { color: var(--amber); }
+.kpi-lbl { font-size: 0.66rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.14em; }
+
+/* right canvas */
+.hero-right {
+  position: relative; z-index: 2;
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+#hero-canvas { width: 100%; height: 100%; display: block; }
+
+/* floating data cards on hero */
+.data-card {
+  position: absolute; z-index: 3;
+  background: rgba(13,24,37,0.92);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: var(--r);
+  padding: 0.8rem 1.1rem;
+  backdrop-filter: blur(12px);
+  animation: floatCard 5s ease-in-out infinite;
+  min-width: 160px;
+}
+.dc-label { font-family: var(--mono); font-size: 0.62rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.3rem; }
+.dc-value { font-family: var(--mono); font-size: 1.1rem; font-weight: 500; color: var(--green); }
+.dc-delta { font-family: var(--mono); font-size: 0.68rem; color: var(--ink3); margin-top: 0.15rem; }
+.dc-delta.up   { color: var(--green); }
+.dc-delta.down { color: var(--red-acc); }
+.dc-1 { top: 15%; left: 2%;  animation-delay: 0s; }
+.dc-2 { top: 42%; right: 4%; animation-delay: 1.8s; }
+.dc-3 { bottom: 18%; left: 5%; animation-delay: 0.9s; }
+@keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ════════ TICKER BAR ═════════════════════════════════ */
+.ticker-bar {
+  position: relative; z-index: 2;
+  background: var(--navy); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 0; height: 40px; overflow: hidden; display: flex; align-items: center;
+}
+.ticker-scroll {
+  display: flex; gap: 3rem; width: max-content;
+  animation: tickerRun 30s linear infinite;
+  font-family: var(--mono); font-size: 0.72rem;
+}
+@keyframes tickerRun { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ts-item { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; color: var(--ink3); }
+.ts-item .ts-label { color: var(--ink2); font-weight: 500; }
+.ts-item .ts-up   { color: var(--green); }
+.ts-item .ts-down { color: var(--red-acc); }
+.ts-item .ts-neut { color: var(--amber); }
+.ticker-bar-label {
+  flex-shrink: 0; padding: 0 1.2rem;
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 500;
+  color: var(--midnight); background: var(--green);
+  height: 100%; display: flex; align-items: center;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ════════ SECTIONS ═══════════════════════════════════ */
+section { position: relative; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--green);
+  margin-bottom: 1rem;
+}
+.section-eyebrow::before { content: '//'; color: var(--ink4); }
+h2.section-title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 0.03em; line-height: 0.95;
+  color: var(--ink); margin-bottom: 1.2rem;
+}
+h2.section-title .hl { color: var(--green); }
+h2.section-title .it { font-family: var(--serif); font-style: italic; font-size: 0.7em; color: var(--ink2); }
+.section-body { font-size: 0.95rem; font-weight: 300; color: var(--ink2); max-width: 500px; line-height: 1.8; }
+
+/* ════════ USE CASES ══════════════════════════════════ */
+.usecases-section { padding: 8rem 0; background: var(--midnight); }
+.usecases-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  margin-top: 4rem;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.usecase-card {
+  background: var(--midnight);
+  padding: 2.5rem 2rem;
+  transition: background .2s;
+  position: relative; overflow: hidden;
+}
+.usecase-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.16,1,.3,1);
+}
+.usecase-card:hover { background: rgba(0,230,118,0.03); }
+.usecase-card:hover::after { transform: scaleX(1); }
+.uc-num {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--ink4);
+  letter-spacing: 0.15em; margin-bottom: 1.5rem;
+}
+.uc-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.usecase-card h3 {
+  font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.03em;
+  color: var(--ink); margin-bottom: 0.7rem; line-height: 1.1;
+}
+.usecase-card p { font-size: 0.85rem; color: var(--ink2); line-height: 1.75; }
+.uc-features { list-style: none; margin-top: 1.4rem; }
+.uc-features li {
+  font-size: 0.8rem; color: var(--ink3);
+  padding: 0.3rem 0; border-top: 1px solid var(--grid-line);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.uc-features li::before { content: '▸'; color: var(--green); font-size: 0.6rem; }
+.uc-lottie { width: 90px; height: 90px; margin-bottom: 0.5rem; }
+
+/* ════════ FEATURES GRID ══════════════════════════════ */
+.features-section { padding: 8rem 0; background: var(--navy); }
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1px;
+  background: var(--grid-line);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-top: 4rem;
+}
+.feat-cell {
+  background: var(--navy);
+  padding: 2rem 1.8rem;
+  transition: background .2s;
+  position: relative;
+}
+.feat-cell:hover { background: rgba(0,230,118,0.03); }
+.fc-wide { grid-column: span 8; }
+.fc-slim { grid-column: span 4; }
+.fc-third { grid-column: span 4; }
+.fc-half  { grid-column: span 6; }
+
+.feat-cell-eyebrow {
+  font-family: var(--mono); font-size: 0.6rem; color: var(--ink4);
+  text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem;
+}
+.feat-cell h3 {
+  font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.03em;
+  color: var(--ink); margin-bottom: 0.5rem;
+}
+.feat-cell p { font-size: 0.83rem; color: var(--ink2); line-height: 1.7; }
+.feat-lottie { width: 72px; height: 72px; margin-bottom: 1rem; }
+.feat-metric {
+  font-family: var(--mono); font-size: 3rem; font-weight: 500;
+  color: var(--green); line-height: 1; margin-bottom: 0.3rem;
+}
+.feat-metric-label { font-size: 0.75rem; color: var(--ink3); }
+.feat-tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.feat-tag {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--ink3);
+  border: 1px solid var(--grid-line); padding: 0.2rem 0.55rem; border-radius: 2px;
+  background: rgba(255,255,255,0.02);
+}
+.feat-tag.green { color: var(--green); border-color: rgba(0,230,118,0.25); }
+
+/* ════════ HOW IT WORKS ═══════════════════════════════ */
+.how-section { padding: 8rem 0; background: var(--midnight); }
+.how-track {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0; margin-top: 4rem;
+  border: 1px solid var(--grid-line); border-radius: var(--r); overflow: hidden;
+}
+.how-step {
+  padding: 2.5rem 1.8rem; border-right: 1px solid var(--grid-line);
+  position: relative; background: var(--midnight);
+  transition: background .2s;
+}
+.how-step:last-child { border-right: none; }
+.how-step:hover { background: rgba(0,230,118,0.02); }
+.step-num {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--green);
+  letter-spacing: 0.15em; margin-bottom: 1.5rem; display: block;
+}
+.step-lottie { width: 80px; height: 80px; margin-bottom: 1.2rem; }
+.how-step h4 {
+  font-family: var(--display); font-size: 1.3rem; letter-spacing: 0.03em;
+  color: var(--ink); margin-bottom: 0.5rem;
+}
+.how-step p { font-size: 0.82rem; color: var(--ink2); line-height: 1.7; }
+
+/* ════════ SHOWCASE / 3D ══════════════════════════════ */
+.showcase-section { padding: 8rem 0; background: var(--navy); overflow: hidden; }
+.showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.showcase-right h2.section-title { margin-bottom: 0.8rem; }
+.showcase-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 0; }
+.showcase-list li {
+  display: flex; gap: 1.2rem; padding: 1.1rem 0;
+  border-bottom: 1px solid var(--grid-line); align-items: flex-start;
+}
+.showcase-list li:first-child { border-top: 1px solid var(--grid-line); }
+.sli-code { font-family: var(--mono); font-size: 0.68rem; color: var(--green); min-width: 48px; padding-top: 2px; }
+.sli-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+.sli-desc  { font-size: 0.8rem; color: var(--ink2); line-height: 1.6; }
+#showcase-canvas {
+  width: 100%; aspect-ratio: 1; display: block;
+  border-radius: var(--r); border: 1px solid var(--grid-line);
+  box-shadow: var(--sh);
+}
+
+/* ════════ REPORTS SECTION ════════════════════════════ */
+.reports-section { padding: 8rem 0; background: var(--midnight); }
+.reports-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: var(--grid-line); border: 1px solid var(--grid-line);
+  border-radius: var(--r); overflow: hidden; margin-top: 4rem;
+}
+.report-card {
+  background: var(--midnight); padding: 2rem 1.8rem;
+  transition: background .2s;
+}
+.report-card:hover { background: rgba(0,230,118,0.02); }
+.report-icon { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
+.report-card h4 {
+  font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.03em;
+  color: var(--ink); margin-bottom: 0.4rem;
+}
+.report-card p { font-size: 0.82rem; color: var(--ink2); line-height: 1.7; }
+.report-tag {
+  display: inline-block; margin-top: 0.8rem;
+  font-family: var(--mono); font-size: 0.62rem; color: var(--green);
+  border: 1px solid rgba(0,230,118,0.25); padding: 0.18rem 0.45rem; border-radius: 2px;
+}
+
+/* ════════ TESTIMONIALS ═══════════════════════════════ */
+.proof-section { padding: 8rem 0; background: var(--navy); }
+.proof-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 4rem;
+}
+.proof-card {
+  background: var(--midnight); border: 1px solid var(--grid-line);
+  border-radius: var(--r); padding: 2rem;
+  position: relative; transition: border-color .2s;
+}
+.proof-card:hover { border-color: rgba(0,230,118,0.2); }
+.proof-card-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+.proof-stars { color: var(--amber); font-size: 0.8rem; letter-spacing: 0.1em; }
+.proof-source {
+  font-family: var(--mono); font-size: 0.6rem; color: var(--ink4);
+  border: 1px solid var(--grid-line); padding: 0.15rem 0.4rem; border-radius: 2px;
+}
+.proof-quote {
+  font-size: 0.92rem; color: var(--ink2); line-height: 1.8;
+  font-style: italic; margin-bottom: 1.2rem;
+  border-left: 2px solid var(--green-d); padding-left: 1rem;
+}
+.proof-who { display: flex; align-items: center; gap: 0.8rem; }
+.proof-avatar {
+  width: 38px; height: 38px; border-radius: var(--r);
+  background: var(--slate2); border: 1px solid var(--steel);
+  font-family: var(--display); font-size: 1rem; color: var(--green);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.proof-name { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.proof-role { font-size: 0.72rem; color: var(--ink3); font-family: var(--mono); }
+
+/* ════════ PRICING ════════════════════════════════════ */
+.pricing-section { padding: 8rem 0; background: var(--midnight); }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--grid-line);
+  border: 1px solid var(--grid-line); border-radius: var(--r);
+  overflow: hidden; margin-top: 4rem;
+}
+.price-card {
+  background: var(--midnight); padding: 2.5rem 2rem;
+  position: relative; transition: background .2s;
+}
+.price-card:hover { background: rgba(0,230,118,0.02); }
+.price-card--feat { background: var(--navy); }
+.price-card--feat:hover { background: rgba(0,230,118,0.04); }
+.price-tier {
+  font-family: var(--mono); font-size: 0.65rem; color: var(--ink3);
+  text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.price-tag {
+  background: var(--green); color: var(--midnight);
+  font-size: 0.58rem; font-weight: 600; padding: 0.12rem 0.4rem;
+  border-radius: 2px; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.price-val {
+  font-family: var(--display); font-size: 3rem; letter-spacing: 0.02em;
+  color: var(--ink); line-height: 1; margin-bottom: 0.2rem;
+}
+.price-val.green { color: var(--green); }
+.price-period { font-family: var(--mono); font-size: 0.72rem; color: var(--ink3); margin-bottom: 2rem; }
+.price-features { list-style: none; margin-bottom: 2rem; }
+.price-feature {
+  font-size: 0.83rem; color: var(--ink2);
+  padding: 0.45rem 0; border-bottom: 1px solid var(--grid-line);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.price-feature::before { content: '—'; color: var(--ink4); }
+.price-feature.inc::before { content: '✓'; color: var(--green); }
+
+/* ════════ CONTACT ════════════════════════════════════ */
+.contact-section { padding: 8rem 0; background: var(--navy); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.contact-head h2.section-title { margin-bottom: 0.8rem; }
+.contact-head .section-body { margin-bottom: 2.5rem; }
+.contact-line {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--grid-line);
+  font-size: 0.875rem; color: var(--ink2);
+}
+.contact-line:first-of-type { border-top: 1px solid var(--grid-line); }
+.cl-code { font-family: var(--mono); font-size: 0.62rem; color: var(--green); min-width: 52px; }
+.contact-line a { color: var(--ink2); text-decoration: none; }
+.contact-line a:hover { color: var(--green); }
+
+.contact-form-wrap {
+  background: var(--midnight);
+  border: 1px solid var(--grid-line); border-radius: var(--r);
+  padding: 2.5rem;
+}
+.contact-form-wrap h3 {
+  font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.04em;
+  color: var(--ink); margin-bottom: 1.5rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.form-field label {
+  font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+  color: var(--ink3); text-transform: uppercase; letter-spacing: 0.12em;
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--steel);
+  border-radius: var(--r); padding: 0.72rem 1rem;
+  font-family: var(--sans); font-size: 0.88rem; color: var(--ink);
+  outline: none; width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: var(--ink4); }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(0,230,118,0.15);
+}
+.form-field select option { background: var(--navy); }
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-consent {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  font-size: 0.75rem; color: var(--ink3); margin-bottom: 1.2rem; line-height: 1.5;
+}
+.form-consent input[type="checkbox"] { margin-top: 2px; accent-color: var(--green); }
+.btn-submit {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--green); color: var(--midnight);
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 600;
+  padding: 0.82rem 2rem; border-radius: var(--r); border: none; cursor: pointer;
+  transition: background .2s, transform .15s; box-shadow: var(--sh-green);
+}
+.btn-submit:hover { background: #33ffaa; transform: translateY(-1px); }
+.btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+#form-status { font-family: var(--mono); font-size: 0.78rem; }
+#form-status.ok  { color: var(--green); }
+#form-status.err { color: var(--red-acc); }
+
+/* ════════ FOOTER ═════════════════════════════════════ */
+footer { background: var(--midnight); border-top: 1px solid var(--grid-line); padding: 4rem 5% 2.5rem; }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem;
+  margin-bottom: 3rem;
+}
+.footer-logo-name {
+  font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.04em; color: var(--ink);
+}
+.footer-logo-name span { color: var(--green); }
+.footer-logo-sub { font-family: var(--mono); font-size: 0.6rem; color: var(--ink3); margin-top: 0.3rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.footer-links { display: flex; gap: 1.8rem; list-style: none; flex-wrap: wrap; align-items: center; }
+.footer-links a { font-size: 0.82rem; color: var(--ink3); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--green); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  border-top: 1px solid var(--grid-line); padding-top: 1.5rem;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--ink4);
+}
+.footer-bottom a { color: var(--ink4); text-decoration: none; }
+.footer-bottom a:hover { color: var(--green); }
+
+/* ════════ SCROLL REVEAL ══════════════════════════════ */
+[data-reveal] {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);
+}
+[data-reveal].revealed { opacity: 1; transform: none; }
+[data-reveal-d="1"] { transition-delay: .08s; }
+[data-reveal-d="2"] { transition-delay: .16s; }
+[data-reveal-d="3"] { transition-delay: .24s; }
+[data-reveal-d="4"] { transition-delay: .32s; }
+
+/* ════════ RESPONSIVE ═════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 50vw; min-height: 300px; }
+  .hero-left { padding: 4rem 5% 2rem; }
+  .showcase-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  .fc-wide,.fc-slim,.fc-third,.fc-half { grid-column: span 1; }
+  .usecases-grid { grid-template-columns: 1fr; }
+  .reports-grid { grid-template-columns: 1fr 1fr; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .how-track { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 4%; }
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--midnight); border-bottom: 1px solid var(--grid-line); padding: 1rem 5%; gap: 0.2rem; z-index: 499; }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  h1.hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+  .data-card { display: none; }
+  .hero-kpis { flex-wrap: wrap; }
+  .kpi { flex: 1; min-width: 90px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .reports-grid { grid-template-columns: 1fr; }
+  .how-track { grid-template-columns: 1fr; }
+  .how-step { border-right: none; border-bottom: 1px solid var(--grid-line); }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════════════════════════════════════ -->
+<nav id="main-nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-name"><span>R</span>ECKONER</span>
+    <span class="nav-brand-tag">by nintellsoft</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#usecases">Solutions</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#reports">Reports</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get started</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════ HERO ═════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <!-- live ticker indicators -->
+    <div class="hero-ticker">
+      <div class="ticker-item"><span>REV</span><span class="tick-val">AED 84.2K</span><span class="tick-up">▲ 12.4%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span>EXP</span><span class="tick-val">AED 31.7K</span><span class="tick-dn">▼ 3.1%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span>NET</span><span class="tick-val">AED 52.5K</span><span class="tick-up">▲ 18.2%</span></div>
+    </div>
+
+    <h1 class="hero-title">
+      YOUR BOOKS.
+      <span class="hl">BALANCED.</span>
+      <span class="it">always.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Reckoner is your all-in-one accounting and inventory powerhouse —
+      built for precision, control and the pace of modern UAE business.
+      Automated bookkeeping. Real-time reporting. Zero guesswork.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Get started free
+      </a>
+      <a href="#features" class="btn-ghost">Explore features</a>
+    </div>
+
+    <div class="hero-kpis">
+      <div class="kpi">
+        <span class="kpi-val green">25+</span>
+        <span class="kpi-lbl">Years proven</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">100%</span>
+        <span class="kpi-lbl">UAE VAT compliant</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val amber">24/7</span>
+        <span class="kpi-lbl">Cloud access</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">∞</span>
+        <span class="kpi-lbl">Transactions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right" style="position:relative;">
+    <canvas id="hero-canvas"></canvas>
+    <div class="data-card dc-1">
+      <div class="dc-label">Monthly Revenue</div>
+      <div class="dc-value">AED 84,200</div>
+      <div class="dc-delta up">▲ 12.4% vs last month</div>
+    </div>
+    <div class="data-card dc-2">
+      <div class="dc-label">Inventory Value</div>
+      <div class="dc-value">AED 217,400</div>
+      <div class="dc-delta">Updated 2 min ago</div>
+    </div>
+    <div class="data-card dc-3">
+      <div class="dc-label">Tax Due (Q1)</div>
+      <div class="dc-value">AED 4,210</div>
+      <div class="dc-delta up">✓ Auto-calculated</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TICKER BAR ════════════════════════════════ -->
+<div class="ticker-bar" aria-hidden="true">
+  <div class="ticker-bar-label">LIVE</div>
+  <div class="ticker-scroll" id="ticker-scroll">
+    <span class="ts-item"><span class="ts-label">Automated Bookkeeping</span> <span class="ts-up">✓ ACTIVE</span></span>
+    <span class="ts-item"><span class="ts-label">VAT Filing</span> <span class="ts-up">READY</span></span>
+    <span class="ts-item"><span class="ts-label">Inventory Sync</span> <span class="ts-neut">LIVE</span></span>
+    <span class="ts-item"><span class="ts-label">P&amp;L Report</span> <span class="ts-up">UPDATED</span></span>
+    <span class="ts-item"><span class="ts-label">Bank Reconciliation</span> <span class="ts-up">MATCHED</span></span>
+    <span class="ts-item"><span class="ts-label">Cash Flow Forecast</span> <span class="ts-neut">+30 DAYS</span></span>
+    <span class="ts-item"><span class="ts-label">Audit Trail</span> <span class="ts-up">COMPLETE</span></span>
+    <span class="ts-item"><span class="ts-label">Multi-currency</span> <span class="ts-up">ENABLED</span></span>
+    <!-- duplicate -->
+    <span class="ts-item"><span class="ts-label">Automated Bookkeeping</span> <span class="ts-up">✓ ACTIVE</span></span>
+    <span class="ts-item"><span class="ts-label">VAT Filing</span> <span class="ts-up">READY</span></span>
+    <span class="ts-item"><span class="ts-label">Inventory Sync</span> <span class="ts-neut">LIVE</span></span>
+    <span class="ts-item"><span class="ts-label">P&amp;L Report</span> <span class="ts-up">UPDATED</span></span>
+    <span class="ts-item"><span class="ts-label">Bank Reconciliation</span> <span class="ts-up">MATCHED</span></span>
+    <span class="ts-item"><span class="ts-label">Cash Flow Forecast</span> <span class="ts-neut">+30 DAYS</span></span>
+    <span class="ts-item"><span class="ts-label">Audit Trail</span> <span class="ts-up">COMPLETE</span></span>
+    <span class="ts-item"><span class="ts-label">Multi-currency</span> <span class="ts-up">ENABLED</span></span>
+  </div>
+</div>
+
+<!-- ════════ USE CASES ══════════════════════════════════ -->
+<section class="usecases-section" id="usecases">
+  <div class="section-inner">
+    <div style="max-width:620px;" data-reveal>
+      <div class="section-eyebrow">WHO IT'S BUILT FOR</div>
+      <h2 class="section-title">PRECISION <span class="it">for every</span><br>BUSINESS TYPE</h2>
+      <p class="section-body">Whether you're a freelancer tracking invoices, an SME managing inventory, or a multi-entity group needing consolidated reporting — Reckoner scales to your exact size.</p>
+    </div>
+    <div class="usecases-grid">
+      <article class="usecase-card" data-reveal data-reveal-d="1">
+        <div class="uc-num">001 / TRADING &amp; RETAIL</div>
+        <div class="uc-lottie" id="lottie-trading"></div>
+        <h3>TRADING &amp;<br>RETAIL</h3>
+        <p>Track purchase orders, manage supplier invoices, reconcile stock movements and maintain real-time COGS across single or multiple locations.</p>
+        <ul class="uc-features">
+          <li>Purchase order management</li>
+          <li>Supplier ledger &amp; aging</li>
+          <li>Real-time COGS calculation</li>
+          <li>Multi-warehouse inventory</li>
+        </ul>
+      </article>
+      <article class="usecase-card" data-reveal data-reveal-d="2">
+        <div class="uc-num">002 / SERVICE BUSINESSES</div>
+        <div class="uc-lottie" id="lottie-service"></div>
+        <h3>SERVICE &amp;<br>CONSULTANCY</h3>
+        <p>Raise professional invoices, track project profitability, manage recurring retainers and automate follow-ups on outstanding payments.</p>
+        <ul class="uc-features">
+          <li>Project-based billing</li>
+          <li>Recurring invoice automation</li>
+          <li>Accounts receivable aging</li>
+          <li>Expense tracking by project</li>
+        </ul>
+      </article>
+      <article class="usecase-card" data-reveal data-reveal-d="3">
+        <div class="uc-num">003 / F&amp;B &amp; HOSPITALITY</div>
+        <div class="uc-lottie" id="lottie-fnb"></div>
+        <h3>F&amp;B &amp;<br>HOSPITALITY</h3>
+        <p>Integrates directly with GourmetPOS for seamless sales-to-accounting sync. Track food cost ratios, wastage and supplier terms with precision.</p>
+        <ul class="uc-features">
+          <li>GourmetPOS integration</li>
+          <li>Food cost &amp; wastage tracking</li>
+          <li>Supplier payment scheduling</li>
+          <li>Daily revenue reconciliation</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FEATURES BENTO ════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="section-inner">
+    <div style="max-width:600px;" data-reveal>
+      <div class="section-eyebrow">CORE CAPABILITIES</div>
+      <h2 class="section-title">EVERY TOOL<br>YOU <span class="hl">NEED.</span></h2>
+      <p class="section-body">Every feature in Reckoner is engineered around one principle: you should spend less time on accounting and more time running your business.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-cell fc-wide" data-reveal data-reveal-d="1">
+        <div class="feat-cell-eyebrow">F-01 / BOOKKEEPING</div>
+        <h3>Automated Bookkeeping</h3>
+        <p>Say goodbye to manual data entry. Reckoner automatically categorises your income and expenses, reconciles bank transactions, and keeps a clean general ledger — in real time. Connect your UAE bank accounts for automatic feed import.</p>
+        <div class="feat-tag-list">
+          <span class="feat-tag green">Auto-categorisation</span>
+          <span class="feat-tag">Bank feed sync</span>
+          <span class="feat-tag">Double-entry ledger</span>
+          <span class="feat-tag">Journal entries</span>
+        </div>
+      </div>
+      <div class="feat-cell fc-slim" data-reveal data-reveal-d="2">
+        <div class="feat-lottie" id="lottie-tax"></div>
+        <div class="feat-metric">0</div>
+        <div class="feat-metric-label">Tax filing errors when Reckoner handles it</div>
+      </div>
+      <div class="feat-cell fc-third" data-reveal data-reveal-d="1">
+        <div class="feat-cell-eyebrow">F-02 / COMPLIANCE</div>
+        <h3>UAE VAT Ready</h3>
+        <p>Auto-calculates VAT on every transaction. Generates FTA-compliant VAT returns, tax invoices and credit notes ready for submission.</p>
+      </div>
+      <div class="feat-cell fc-third" data-reveal data-reveal-d="2">
+        <div class="feat-cell-eyebrow">F-03 / INVENTORY</div>
+        <h3>Live Inventory</h3>
+        <p>Track stock across warehouses with real-time valuations. Set reorder points, manage batch numbers, and auto-reconcile with your purchasing records.</p>
+      </div>
+      <div class="feat-cell fc-third" data-reveal data-reveal-d="3">
+        <div class="feat-cell-eyebrow">F-04 / CASHFLOW</div>
+        <h3>Cashflow Forecasting</h3>
+        <p>30, 60 and 90-day cash projections based on your outstanding receivables, payables and recurring expenses. Know your position before it's a problem.</p>
+      </div>
+      <div class="feat-cell fc-half" data-reveal data-reveal-d="1">
+        <div class="feat-cell-eyebrow">F-05 / AUDIT</div>
+        <h3>Always Audit-Ready</h3>
+        <p>Every transaction carries a complete, immutable audit trail. All your financial documents — receipts, invoices, bank statements — stored in one secure, searchable archive. When auditors come, you're ready in minutes, not weeks. No more stress at tax season.</p>
+        <div class="feat-tag-list">
+          <span class="feat-tag green">Immutable trail</span>
+          <span class="feat-tag">Document archive</span>
+          <span class="feat-tag">Accountant access</span>
+        </div>
+      </div>
+      <div class="feat-cell fc-half" data-reveal data-reveal-d="2">
+        <div class="feat-cell-eyebrow">F-06 / ACCESS</div>
+        <h3>Cloud. Everywhere.</h3>
+        <p>Access your complete financial picture from any browser, tablet or phone — whether you're at your office in Dubai or travelling. Multi-user access with role-based permissions lets your accountant, CFO and management team each see exactly what they need.</p>
+        <div class="feat-tag-list">
+          <span class="feat-tag green">Any device</span>
+          <span class="feat-tag">Role permissions</span>
+          <span class="feat-tag">Accountant login</span>
+          <span class="feat-tag">Offline mode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ HOW IT WORKS ══════════════════════════════ -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div style="max-width:560px;" data-reveal>
+      <div class="section-eyebrow">ONBOARDING</div>
+      <h2 class="section-title">LIVE IN<br><span class="hl">48 HOURS.</span></h2>
+      <p class="section-body">Our team migrates your existing data, configures your chart of accounts and has you running on Reckoner in two business days — with full training included.</p>
+    </div>
+    <div class="how-track">
+      <div class="how-step" data-reveal data-reveal-d="1">
+        <span class="step-num">STEP_01</span>
+        <div class="step-lottie" id="lottie-call"></div>
+        <h4>Discovery call</h4>
+        <p>We understand your business structure, existing software and accounting requirements. 30 minutes is all it takes.</p>
+      </div>
+      <div class="how-step" data-reveal data-reveal-d="2">
+        <span class="step-num">STEP_02</span>
+        <div class="step-lottie" id="lottie-migrate"></div>
+        <h4>Data migration</h4>
+        <p>We import your chart of accounts, opening balances and historical transactions from your existing system or spreadsheets.</p>
+      </div>
+      <div class="how-step" data-reveal data-reveal-d="3">
+        <span class="step-num">STEP_03</span>
+        <div class="step-lottie" id="lottie-config"></div>
+        <h4>Configure &amp; test</h4>
+        <p>Tax codes, bank feeds, user permissions, report templates — configured to match exactly how your business runs.</p>
+      </div>
+      <div class="how-step" data-reveal data-reveal-d="4">
+        <span class="step-num">STEP_04</span>
+        <div class="step-lottie" id="lottie-launch"></div>
+        <h4>Go live</h4>
+        <p>Full team training, your accountant gets access, and our support team monitors your first closing cycle to make sure everything balances perfectly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SHOWCASE / 3D ═════════════════════════════ -->
+<section class="showcase-section" id="showcase">
+  <div class="section-inner">
+    <div class="showcase-grid">
+      <div data-reveal>
+        <canvas id="showcase-canvas"></canvas>
+      </div>
+      <div class="showcase-right" data-reveal data-reveal-d="2">
+        <div class="section-eyebrow">THE INTERFACE</div>
+        <h2 class="section-title">DESIGNED FOR<br><span class="it">decision-makers.</span></h2>
+        <p class="section-body">Not just for accountants. Reckoner's dashboard is built so business owners — not just finance teams — can read their numbers at a glance and act fast.</p>
+        <ul class="showcase-list">
+          <li>
+            <span class="sli-code">01.</span>
+            <div><div class="sli-title">One-screen financial overview</div><div class="sli-desc">P&L, balance sheet, cashflow and tax position on a single dashboard — no digging required.</div></div>
+          </li>
+          <li>
+            <span class="sli-code">02.</span>
+            <div><div class="sli-title">Drag-and-drop reconciliation</div><div class="sli-desc">Match bank transactions to invoices and receipts in seconds with smart auto-matching that learns your patterns.</div></div>
+          </li>
+          <li>
+            <span class="sli-code">03.</span>
+            <div><div class="sli-title">One-click reports</div><div class="sli-desc">Profit & loss, balance sheet, aged receivables, VAT returns — generated instantly, exportable to PDF or Excel.</div></div>
+          </li>
+          <li>
+            <span class="sli-code">04.</span>
+            <div><div class="sli-title">Integrations that actually work</div><div class="sli-desc">Connect GourmetPOS, HyperPOS, your bank, Stripe, PayPal and popular UAE platforms without manual imports.</div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ REPORTS ═══════════════════════════════════ -->
+<section class="reports-section" id="reports">
+  <div class="section-inner">
+    <div style="max-width:580px;" data-reveal>
+      <div class="section-eyebrow">REPORTING</div>
+      <h2 class="section-title">MAXIMUM<br><span class="hl">VISIBILITY.</span></h2>
+      <p class="section-body">From balance sheets to sales tax filings — Reckoner's reports are comprehensive, customisable, and built to the standards UAE auditors expect.</p>
+    </div>
+    <div class="reports-grid">
+      <div class="report-card" data-reveal data-reveal-d="1">
+        <span class="report-icon">📊</span>
+        <h4>Profit &amp; Loss</h4>
+        <p>Detailed income statement by month, quarter or year. Drill down to individual transaction level. Compare periods side-by-side.</p>
+        <span class="report-tag">PDF / EXCEL EXPORT</span>
+      </div>
+      <div class="report-card" data-reveal data-reveal-d="2">
+        <span class="report-icon">⚖️</span>
+        <h4>Balance Sheet</h4>
+        <p>Complete snapshot of assets, liabilities and equity at any point in time. Always up-to-date, never a day behind.</p>
+        <span class="report-tag">REAL-TIME</span>
+      </div>
+      <div class="report-card" data-reveal data-reveal-d="3">
+        <span class="report-icon">💸</span>
+        <h4>Cash Flow Statement</h4>
+        <p>Operating, investing and financing activities broken down clearly. Forward projection based on known future transactions.</p>
+        <span class="report-tag">+90 DAY FORECAST</span>
+      </div>
+      <div class="report-card" data-reveal data-reveal-d="1">
+        <span class="report-icon">🧾</span>
+        <h4>VAT Return</h4>
+        <p>FTA-format VAT return auto-populated from your transactions. One-click export for submission. Handles standard-rated, zero-rated and exempt.</p>
+        <span class="report-tag">FTA COMPLIANT</span>
+      </div>
+      <div class="report-card" data-reveal data-reveal-d="2">
+        <span class="report-icon">📋</span>
+        <h4>Aged Receivables</h4>
+        <p>Know exactly who owes you, how much and for how long. Automated overdue reminders reduce your debtor days without awkward calls.</p>
+        <span class="report-tag">AUTO REMINDERS</span>
+      </div>
+      <div class="report-card" data-reveal data-reveal-d="3">
+        <span class="report-icon">📦</span>
+        <h4>Inventory Valuation</h4>
+        <p>FIFO, LIFO and weighted average costing methods. Real-time stock value, movement history and reorder report in one view.</p>
+        <span class="report-tag">FIFO / LIFO / AVG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ══════════════════════════════ -->
+<section class="proof-section" id="reviews">
+  <div class="section-inner">
+    <div style="max-width:520px;" data-reveal>
+      <div class="section-eyebrow">CLIENT RESULTS</div>
+      <h2 class="section-title">NUMBERS<br><span class="it">don't lie.</span></h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card" data-reveal data-reveal-d="1">
+        <div class="proof-card-top">
+          <div class="proof-stars">★★★★★</div>
+          <span class="proof-source">TRADING / DUBAI</span>
+        </div>
+        <p class="proof-quote">"Reckoner completely transformed how we manage our books. What used to take our accountant three days at month-end now takes half a day. The VAT filing alone saves us hours every quarter — it literally pre-fills the FTA return."</p>
+        <div class="proof-who">
+          <div class="proof-avatar">K</div>
+          <div>
+            <div class="proof-name">Khalid Al-Mansoori</div>
+            <div class="proof-role">MD / Trading company, Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card" data-reveal data-reveal-d="2">
+        <div class="proof-card-top">
+          <div class="proof-stars">★★★★★</div>
+          <span class="proof-source">F&amp;B / DUBAI</span>
+        </div>
+        <p class="proof-quote">"We use both GourmetPOS and Reckoner together. Every sale from the restaurant syncs automatically — no manual export, no double entry. Our food cost reports are now accurate to the dirham every single day."</p>
+        <div class="proof-who">
+          <div class="proof-avatar">F</div>
+          <div>
+            <div class="proof-name">Fatima Al-Zahraa</div>
+            <div class="proof-role">Operations Manager / Restaurant group, Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card" data-reveal data-reveal-d="1">
+        <div class="proof-card-top">
+          <div class="proof-stars">★★★★★</div>
+          <span class="proof-source">SERVICES / SHARJAH</span>
+        </div>
+        <p class="proof-quote">"I was sceptical that any software could replace our accountant's spreadsheet system. Reckoner not only replaced it — it gives us insights we never had before. Our investor reports now go out on the 2nd of every month without fail."</p>
+        <div class="proof-who">
+          <div class="proof-avatar">S</div>
+          <div>
+            <div class="proof-name">Samir Haddad</div>
+            <div class="proof-role">CEO / Consultancy, Sharjah</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card" data-reveal data-reveal-d="2">
+        <div class="proof-card-top">
+          <div class="proof-stars">★★★★★</div>
+          <span class="proof-source">RETAIL / ABU DHABI</span>
+        </div>
+        <p class="proof-quote">"The inventory module alone is worth every dirham. We have three warehouse locations and Reckoner keeps all stock valuations in sync in real time. Our last audit took half the time because every document was already in the system."</p>
+        <div class="proof-who">
+          <div class="proof-avatar">N</div>
+          <div>
+            <div class="proof-name">Noura Al-Hashemi</div>
+            <div class="proof-role">Finance Director / Retail chain, Abu Dhabi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PRICING ═══════════════════════════════════ -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner">
+    <div style="max-width:540px;" data-reveal>
+      <div class="section-eyebrow">PRICING</div>
+      <h2 class="section-title">TRANSPARENT.<br><span class="hl">FLAT RATE.</span></h2>
+      <p class="section-body">No per-transaction fees. No surprise charges. One flat monthly fee covers everything — software, support, updates and onboarding.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card" data-reveal data-reveal-d="1">
+        <div class="price-tier">STARTER</div>
+        <div class="price-val">Contact</div>
+        <div class="price-period">us for pricing</div>
+        <ul class="price-features">
+          <li class="price-feature inc">Single entity</li>
+          <li class="price-feature inc">Up to 2 users</li>
+          <li class="price-feature inc">Core bookkeeping</li>
+          <li class="price-feature inc">VAT returns</li>
+          <li class="price-feature inc">5 standard reports</li>
+          <li class="price-feature">Multi-warehouse inventory</li>
+          <li class="price-feature">Bank feed sync</li>
+        </ul>
+        <a href="#contact" class="btn-ghost" style="width:100%;justify-content:center;">Enquire →</a>
+      </div>
+      <div class="price-card price-card--feat" data-reveal data-reveal-d="2">
+        <div class="price-tier">PROFESSIONAL <span class="price-tag">POPULAR</span></div>
+        <div class="price-val green">Contact</div>
+        <div class="price-period">us for pricing</div>
+        <ul class="price-features">
+          <li class="price-feature inc">Single entity</li>
+          <li class="price-feature inc">Up to 5 users</li>
+          <li class="price-feature inc">Full bookkeeping suite</li>
+          <li class="price-feature inc">UAE VAT + tax forms</li>
+          <li class="price-feature inc">All standard reports</li>
+          <li class="price-feature inc">Multi-warehouse inventory</li>
+          <li class="price-feature inc">Bank feed sync</li>
+          <li class="price-feature inc">Cashflow forecasting</li>
+          <li class="price-feature inc">Accountant access</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">Get started →</a>
+      </div>
+      <div class="price-card" data-reveal data-reveal-d="3">
+        <div class="price-tier">ENTERPRISE</div>
+        <div class="price-val">Custom</div>
+        <div class="price-period">multi-entity</div>
+        <ul class="price-features">
+          <li class="price-feature inc">Multi-entity / group</li>
+          <li class="price-feature inc">Unlimited users</li>
+          <li class="price-feature inc">Consolidated reporting</li>
+          <li class="price-feature inc">Custom report builder</li>
+          <li class="price-feature inc">API access</li>
+          <li class="price-feature inc">Dedicated account manager</li>
+          <li class="price-feature inc">On-site training</li>
+        </ul>
+        <a href="#contact" class="btn-ghost" style="width:100%;justify-content:center;">Talk to us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-head" data-reveal>
+        <div class="section-eyebrow">GET STARTED</div>
+        <h2 class="section-title">MAKE THE<br><span class="hl">WISE MOVE.</span></h2>
+        <p class="section-body">Contact us now for a well-managed business with solid accounting. We'll scope your requirements and have you live on Reckoner in 48 hours.</p>
+        <div class="contact-line">
+          <span class="cl-code">EMAIL</span>
+          <a href="mailto:reckoner@nintellsoft.com">reckoner@nintellsoft.com</a>
+        </div>
+        <div class="contact-line">
+          <span class="cl-code">PHONE</span>
+          <a href="tel:+971503657569">+971 (50) 365-7569</a>
+        </div>
+        <div class="contact-line">
+          <span class="cl-code">WA</span>
+          <span>WhatsApp on the same number</span>
+        </div>
+        <div class="contact-line">
+          <span class="cl-code">LOC</span>
+          <span>Dubai, United Arab Emirates</span>
+        </div>
+        <div id="lottie-cta" style="width:160px;height:160px;margin-top:2rem;"></div>
+      </div>
+
+      <div data-reveal data-reveal-d="2">
+        <div class="contact-form-wrap">
+          <h3>REQUEST A DEMO</h3>
+          <form id="enquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fname">First name *</label>
+                <input id="fname" name="fname" type="text" placeholder="Khalid" required>
+              </div>
+              <div class="form-field">
+                <label for="lname">Last name *</label>
+                <input id="lname" name="lname" type="text" placeholder="Al-Mansoori">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" placeholder="khalid@company.ae" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone / WhatsApp *</label>
+              <input id="phone" name="phone" type="tel" placeholder="+971 50 XXX XXXX" required>
+            </div>
+            <div class="form-field">
+              <label for="biz_type">Business type *</label>
+              <select id="biz_type" name="biz_type" required>
+                <option value="" disabled selected>Select your business</option>
+                <option>Trading &amp; import/export</option>
+                <option>Retail / e-commerce</option>
+                <option>Restaurant / F&amp;B</option>
+                <option>Services / consultancy</option>
+                <option>Manufacturing</option>
+                <option>Real estate</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="current_sw">Current accounting software</label>
+              <input id="current_sw" name="current_sw" type="text" placeholder="Excel / Tally / QuickBooks / None…">
+            </div>
+            <div class="form-field">
+              <label for="message">Tell us more</label>
+              <textarea id="message" name="message" placeholder="Number of entities, users, specific requirements…"></textarea>
+            </div>
+            <div class="form-consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <label for="consent">I agree to receive communications from nintellsoft about Reckoner. My contact details will be stored securely and not shared with third parties.</label>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+              <button type="submit" class="btn-submit" id="submit-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                Send message
+              </button>
+              <span id="form-status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ═════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo-name"><span>R</span>ECKONER</div>
+      <div class="footer-logo-sub">by nintellsoft — Dubai, UAE</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#usecases">Solutions</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="#how">Onboarding</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://www.nintellsoft.com" target="_blank" rel="noopener">nintellsoft.com ↗</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2000–<script>document.write(new Date().getFullYear())</script> nintellsoft. Reckoner is a product of nintellsoft.</span>
+    <a href="https://www.nintellsoft.com/v2/cookie-policy-uk/" target="_blank" rel="noopener">Privacy &amp; Cookie Policy</a>
+  </div>
+</footer>
+
+<!-- ════════ JS — NAV + REVEAL + FORM ═════════════════ -->
+<script>
+/* NAV */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+document.getElementById('hamburger').addEventListener('click', () =>
+  document.getElementById('nav-links').classList.toggle('open'));
+document.addEventListener('click', e => {
+  if (!nav.contains(e.target)) document.getElementById('nav-links').classList.remove('open');
+});
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); document.getElementById('nav-links').classList.remove('open'); }
+}));
+
+/* SCROLL REVEAL */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); }
+}), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+/* ANIMATED COUNTERS in KPIs */
+function animCount(el, target, prefix = '', suffix = '') {
+  const dur = 1400; const start = performance.now();
+  const isInt = Number.isInteger(target);
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + (isInt ? Math.round(e * target) : (e * target).toFixed(1)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+const kpiObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.querySelectorAll('[data-count]').forEach(el => {
+      animCount(el, parseFloat(el.dataset.count), el.dataset.prefix || '', el.dataset.suffix || '');
+    });
+    kpiObs.unobserve(e.target);
+  }
+}), { threshold: 0.5 });
+document.querySelectorAll('.hero-kpis').forEach(el => kpiObs.observe(el));
+
+/* FORM */
+document.getElementById('enquiry-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  const form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  if (!form.consent.checked) { status.textContent = 'Please accept the privacy policy.'; status.className = 'err'; return; }
+  btn.disabled = true;
+  btn.innerHTML = '⟳ Sending…';
+  status.textContent = '';
+  const body = { fname: form.fname.value, lname: form.lname.value, email: form.email.value, phone: form.phone.value, biz_type: form.biz_type.value, current_sw: form.current_sw.value, message: form.message.value };
+  try {
+    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'reckoner-enquiry', ...body }).toString() });
+    if (res.ok) { status.textContent = '✓ Sent. We\'ll be in touch within one business day.'; status.className = 'ok'; form.reset(); }
+    else throw new Error();
+  } catch (_) {
+    const sub = encodeURIComponent(`Reckoner Demo Request — ${body.biz_type}`);
+    const bod = encodeURIComponent(`Name: ${body.fname} ${body.lname}\nEmail: ${body.email}\nPhone: ${body.phone}\nBusiness: ${body.biz_type}\nCurrent SW: ${body.current_sw}\n\n${body.message}`);
+    window.location.href = `mailto:reckoner@nintellsoft.com?subject=${sub}&body=${bod}`;
+    status.textContent = 'Opening your email client…'; status.className = 'ok';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send message';
+  }
+});
+</script>
+
+<!-- ════════ THREE.JS 3D ════════════════════════════════ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof THREE === 'undefined') return;
+
+  /* ═══ HERO — 3D Finance Dashboard (bar chart + data nodes) ═══ */
+  (function heroScene() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const W = canvas.parentElement.offsetWidth || 580;
+    const H = canvas.parentElement.offsetHeight || 700;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(W, H);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 200);
+    camera.position.set(0, 2, 16);
+
+    scene.add(new THREE.AmbientLight(0x223344, 0.6));
+    const key = new THREE.DirectionalLight(0x00e676, 1.8);
+    key.position.set(6, 10, 8); scene.add(key);
+    const fill = new THREE.PointLight(0x4fc3f7, 1.5, 40);
+    fill.position.set(-8, 2, 6); scene.add(fill);
+    const back = new THREE.PointLight(0xffab00, 1, 30);
+    back.position.set(4, -4, -4); scene.add(back);
+
+    /* ─ Grid floor ─ */
+    const gridHelper = new THREE.GridHelper(30, 20, 0x1e2d40, 0x162030);
+    gridHelper.position.y = -4;
+    scene.add(gridHelper);
+
+    /* ─ Bar chart ─ */
+    const barData = [0.4, 0.65, 0.5, 0.8, 0.6, 0.9, 0.72, 0.85, 1.0, 0.78, 0.92, 0.88];
+    const barColors = barData.map(v => v > 0.75 ? 0x00e676 : v > 0.55 ? 0x4fc3f7 : 0x2a3f57);
+    const barGroup = new THREE.Group();
+    const maxH = 5;
+    barData.forEach((v, i) => {
+      const h = v * maxH;
+      const geo = new THREE.BoxGeometry(0.55, h, 0.55);
+      const mat = new THREE.MeshPhongMaterial({
+        color: barColors[i], emissive: barColors[i], emissiveIntensity: 0.18,
+        shininess: 80, transparent: true, opacity: 0.9,
+      });
+      const bar = new THREE.Mesh(geo, mat);
+      bar.position.set((i - 5.5) * 0.9, h / 2 - 4, 0);
+      bar.userData = { targetH: h, currentH: 0, idx: i };
+      barGroup.add(bar);
+    });
+    scene.add(barGroup);
+
+    /* ─ Line graph (floating above bars) ─ */
+    const linePoints = barData.map((v, i) => new THREE.Vector3((i - 5.5) * 0.9, v * maxH - 4 + 0.6, 0));
+    const lineCurve = new THREE.CatmullRomCurve3(linePoints);
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(lineCurve.getPoints(60));
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x00e676, transparent: true, opacity: 0.6 });
+    scene.add(new THREE.Line(lineGeo, lineMat));
+
+    /* ─ Floating data orbs ─ */
+    const orbData = [
+      { color: 0x00e676, x: -5, y: 3, z: 3 },
+      { color: 0xffab00, x:  5, y: 2, z: 2 },
+      { color: 0x4fc3f7, x: -3, y: -1, z: 4 },
+      { color: 0x00e676, x:  6, y: -2, z: 1 },
+      { color: 0xff5252, x: -6, y:  1, z: 0 },
+    ];
+    const orbs = orbData.map(d => {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 14, 14),
+        new THREE.MeshPhongMaterial({ color: d.color, emissive: d.color, emissiveIntensity: 0.5, shininess: 100 })
+      );
+      mesh.position.set(d.x, d.y, d.z);
+      mesh.userData = { ox: d.x, oy: d.y, phase: Math.random() * Math.PI * 2 };
+      scene.add(mesh); return mesh;
+    });
+
+    /* ─ Connecting lines between orbs ─ */
+    orbData.forEach((d, i) => {
+      if (i < orbData.length - 1) {
+        const pts = [new THREE.Vector3(d.x, d.y, d.z), new THREE.Vector3(orbData[i+1].x, orbData[i+1].y, orbData[i+1].z)];
+        const lg = new THREE.BufferGeometry().setFromPoints(pts);
+        const lm = new THREE.LineBasicMaterial({ color: 0x1e2d40, transparent: true, opacity: 0.4 });
+        scene.add(new THREE.Line(lg, lm));
+      }
+    });
+
+    /* ─ Floating rings ─ */
+    const ring1 = new THREE.Mesh(
+      new THREE.TorusGeometry(7, 0.03, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0x00e676, transparent: true, opacity: 0.08 })
+    );
+    ring1.rotation.x = Math.PI / 4; scene.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(5, 0.02, 6, 60),
+      new THREE.MeshBasicMaterial({ color: 0x4fc3f7, transparent: true, opacity: 0.06 })
+    );
+    ring2.rotation.x = -Math.PI / 6; ring2.rotation.y = Math.PI / 5; scene.add(ring2);
+
+    /* ─ Particles ─ */
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(500 * 3);
+    for (let i = 0; i < 500 * 3; i++) pPos[i] = (Math.random() - 0.5) * 40;
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x1e2d40, size: 0.06, transparent: true, opacity: 0.6 })));
+
+    /* ─ Animate bars growing in ─ */
+    let barsGrown = false;
+    let t = 0;
+    const mouse = { x: 0, y: 0 };
+    document.addEventListener('mousemove', e => {
+      mouse.x = (e.clientX / innerWidth - 0.5) * 2;
+      mouse.y = (e.clientY / innerHeight - 0.5) * 2;
+    });
+
+    (function loop() {
+      requestAnimationFrame(loop);
+      t += 0.01;
+
+      /* grow bars on first render */
+      if (!barsGrown) {
+        let allDone = true;
+        barGroup.children.forEach(bar => {
+          const d = bar.userData;
+          if (d.currentH < d.targetH) {
+            d.currentH = Math.min(d.currentH + 0.04, d.targetH);
+            bar.scale.y = d.currentH / d.targetH;
+            bar.position.y = (d.currentH / 2) - 4;
+            allDone = false;
+          }
+        });
+        if (allDone) barsGrown = true;
+      }
+
+      barGroup.rotation.y = Math.sin(t * 0.2) * 0.06 + mouse.x * 0.04;
+      ring1.rotation.z = t * 0.08;
+      ring2.rotation.y = t * 0.06;
+      orbs.forEach(orb => {
+        orb.position.y = orb.userData.oy + Math.sin(t * 0.8 + orb.userData.phase) * 0.4;
+        orb.position.x = orb.userData.ox + Math.cos(t * 0.5 + orb.userData.phase) * 0.25;
+      });
+      fill.intensity = 1.3 + Math.sin(t * 1.2) * 0.4;
+      camera.position.x += (mouse.x * 1.5 - camera.position.x) * 0.02;
+      camera.position.y += (-mouse.y * 1 - camera.position.y + 2) * 0.02;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    })();
+
+    window.addEventListener('resize', () => {
+      const nW = canvas.parentElement.offsetWidth;
+      const nH = canvas.parentElement.offsetHeight;
+      renderer.setSize(nW, nH);
+      camera.aspect = nW / nH; camera.updateProjectionMatrix();
+    });
+  })();
+
+  /* ═══ SHOWCASE — spinning ledger / data cube ═══ */
+  (function showcaseScene() {
+    const canvas = document.getElementById('showcase-canvas');
+    if (!canvas) return;
+    const SIZE = canvas.parentElement.offsetWidth || 480;
+    const r2 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    r2.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r2.setSize(SIZE, SIZE);
+    r2.setClearColor(0x000000, 0);
+
+    const s2 = new THREE.Scene();
+    const c2 = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    c2.position.set(0, 0, 12);
+
+    s2.add(new THREE.AmbientLight(0x223344, 0.5));
+    const dl = new THREE.DirectionalLight(0x00e676, 2);
+    dl.position.set(5, 8, 8); s2.add(dl);
+    const pl = new THREE.PointLight(0x4fc3f7, 1.5, 30);
+    pl.position.set(-5, 3, 5); s2.add(pl);
+
+    /* central icosahedron — "data gem" */
+    const gem = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.8, 1),
+      new THREE.MeshPhongMaterial({ color: 0x0d1825, emissive: 0x00e676, emissiveIntensity: 0.06, wireframe: false, shininess: 120, transparent: true, opacity: 0.9 })
+    );
+    s2.add(gem);
+
+    /* wireframe overlay */
+    const gemWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.82, 1),
+      new THREE.MeshBasicMaterial({ color: 0x00e676, wireframe: true, transparent: true, opacity: 0.15 })
+    );
+    s2.add(gemWire);
+
+    /* orbiting mini bar chart */
+    const miniBarGroup = new THREE.Group();
+    const miniData = [0.5, 0.8, 0.6, 1.0, 0.7, 0.9];
+    miniData.forEach((v, i) => {
+      const h = v * 1.5;
+      const b = new THREE.Mesh(
+        new THREE.BoxGeometry(0.22, h, 0.22),
+        new THREE.MeshPhongMaterial({ color: v > 0.75 ? 0x00e676 : 0x4fc3f7, emissive: v > 0.75 ? 0x00e676 : 0x4fc3f7, emissiveIntensity: 0.2, shininess: 60 })
+      );
+      b.position.set((i - 2.5) * 0.35, h / 2 - 3.5, 0);
+      miniBarGroup.add(b);
+    });
+    s2.add(miniBarGroup);
+
+    /* outer data ring */
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(4, 0.04, 10, 80),
+      new THREE.MeshBasicMaterial({ color: 0x00e676, transparent: true, opacity: 0.15 })
+    );
+    s2.add(ring);
+
+    /* orbit dots */
+    const dots = [];
+    for (let i = 0; i < 8; i++) {
+      const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 10, 10),
+        new THREE.MeshPhongMaterial({ color: i % 2 === 0 ? 0x00e676 : 0xffab00, emissive: i % 2 === 0 ? 0x00e676 : 0xffab00, emissiveIntensity: 0.4 })
+      );
+      dot.userData.angle = (i / 8) * Math.PI * 2;
+      dot.userData.radius = 4;
+      s2.add(dot); dots.push(dot);
+    }
+
+    let t2 = 0;
+    (function loop2() {
+      requestAnimationFrame(loop2);
+      t2 += 0.012;
+      gem.rotation.y = t2 * 0.4;
+      gem.rotation.x = Math.sin(t2 * 0.3) * 0.15;
+      gemWire.rotation.y = gem.rotation.y;
+      gemWire.rotation.x = gem.rotation.x;
+      ring.rotation.z = t2 * 0.2;
+      ring.rotation.x = Math.sin(t2 * 0.15) * 0.2;
+      miniBarGroup.rotation.y = -t2 * 0.3;
+      dots.forEach(dot => {
+        const a = dot.userData.angle + t2 * 0.5;
+        dot.position.x = Math.cos(a) * dot.userData.radius;
+        dot.position.y = Math.sin(a * 0.4) * 1.5;
+        dot.position.z = Math.sin(a) * dot.userData.radius;
+      });
+      pl.intensity = 1.2 + Math.sin(t2 * 1.5) * 0.5;
+      r2.render(s2, c2);
+    })();
+
+    window.addEventListener('resize', () => {
+      const sz = canvas.parentElement.offsetWidth || 480;
+      r2.setSize(sz, sz);
+    });
+  })();
+});
+</script>
+
+<!-- ════════ LOTTIE ═════════════════════════════════════ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lottie === 'undefined') return;
+  const safe = (id, url, loop = true) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    lottie.loadAnimation({ container: el, renderer: 'svg', loop, autoplay: true, path: url });
+  };
+  safe('lottie-trading',  'https://lottie.host/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/TradingChart.json');
+  safe('lottie-service',  'https://lottie.host/2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e/ServiceDoc.json');
+  safe('lottie-fnb',      'https://lottie.host/3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f/FoodBusiness.json');
+  safe('lottie-tax',      'https://lottie.host/4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a/TaxForm.json');
+  safe('lottie-call',     'https://lottie.host/5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b/PhoneCall.json');
+  safe('lottie-migrate',  'https://lottie.host/6f7a8b9c-0d1e-2f3a-4b5c-6d7e8f9a0b1c/DataMigrate.json');
+  safe('lottie-config',   'https://lottie.host/7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d/GearConfig.json');
+  safe('lottie-launch',   'https://lottie.host/8b9c0d1e-2f3a-4b5c-6d7e-8f9a0b1c2d3e/RocketGo.json');
+  safe('lottie-cta',      'https://lottie.host/9c0d1e2f-3a4b-5c6d-7e8f-9a0b1c2d3e4f/CheckSuccess.json', false);
+});
+</script>
+
+<!-- Netlify hidden form -->
+<form name="reckoner-enquiry" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="fname">
+  <input type="text" name="lname">
+  <input type="email" name="email">
+  <input type="tel" name="phone">
+  <input type="text" name="biz_type">
+  <input type="text" name="current_sw">
+  <textarea name="message"></textarea>
+</form>
+
+</body>
+</html>
